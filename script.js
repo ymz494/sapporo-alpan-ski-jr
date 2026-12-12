@@ -1,3 +1,15 @@
+function loadPhotosAfterPaint() {
+  // Let the browser render the page before assigning the photo URLs.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.querySelectorAll('img[data-src]').forEach(photo => {
+        photo.src = photo.dataset.src;
+        photo.removeAttribute('data-src');
+      });
+    });
+  });
+}
+
 function initializeSeasonSwitcher() {
   const schedule = document.querySelector('#schedule');
   const buttons = schedule.querySelectorAll('.season-toggle button');
@@ -66,6 +78,14 @@ function initializeSnowfall() {
 
 function initializePhotoStrip() {
   const strip = document.querySelector('#statPhotoStrip');
+  const photos = Array.from(strip.querySelectorAll('img'));
+  const copies = photos.map(photo => {
+    const copy = photo.cloneNode(true);
+    copy.alt = '';
+    return copy;
+  });
+  strip.append(...copies);
+
   const pixelsPerFrame = 1.35;
   const resumeDelay = 2000;
   let paused = false;
@@ -91,8 +111,8 @@ function initializePhotoStrip() {
   strip.addEventListener('mouseleave', scheduleResume);
 
   function scrollFrame() {
-    if (!paused && strip.scrollWidth > 0) {
-      const loopPoint = strip.scrollWidth / 2;
+    if (!paused && strip.clientWidth > 0) {
+      const loopPoint = copies[0].offsetLeft - photos[0].offsetLeft;
       strip.scrollLeft += pixelsPerFrame;
       if (strip.scrollLeft >= loopPoint) {
         strip.scrollLeft -= loopPoint;
@@ -104,6 +124,7 @@ function initializePhotoStrip() {
   requestAnimationFrame(scrollFrame);
 }
 
+loadPhotosAfterPaint();
 initializeSeasonSwitcher();
 initializeMobileMenu();
 
