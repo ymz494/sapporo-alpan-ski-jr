@@ -1,15 +1,3 @@
-function loadPhotosAfterPaint() {
-  // Let the browser render the page before assigning the photo URLs.
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      document.querySelectorAll('img[data-src]').forEach(photo => {
-        photo.src = photo.dataset.src;
-        photo.removeAttribute('data-src');
-      });
-    });
-  });
-}
-
 function initializeSeasonSwitcher() {
   const schedule = document.querySelector('#schedule');
   const buttons = schedule.querySelectorAll('.season-toggle button');
@@ -124,7 +112,6 @@ function initializePhotoStrip() {
   requestAnimationFrame(scrollFrame);
 }
 
-loadPhotosAfterPaint();
 initializeSeasonSwitcher();
 initializeMobileMenu();
 

@@ -6,8 +6,8 @@
 <title>札幌アルペンスキースポーツ少年団 | 団員募集</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
-<script src="./script.js" defer></script>
+<link rel="stylesheet" href="./styles.css?v=2">
+<script src="./script.js?v=2" defer></script>
 <noscript>
   <style>
     img[data-src]{display:none;}
@@ -494,5 +494,16 @@
   </div>
 </footer>
 
+<script>
+  // Keep deferred photo loading with the markup it reads.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.querySelectorAll('img[data-src]').forEach(photo => {
+        photo.src = photo.dataset.src;
+        photo.removeAttribute('data-src');
+      });
+    });
+  });
+</script>
 </body>
 </html>
